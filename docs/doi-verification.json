@@ -1,0 +1,57 @@
+{
+  "checkedUtc": "2026-12-21T15:07:50.352721+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "XML Signature specification",
+      "citation": "Mark Bartel, John Boyer, Barb Fox, Brian LaMacchia, Ed Simon. Editors: Donald Eastlake, Joseph Reagle, David Solo, Frederick Hirsch, Magnus Nyström, Thomas Roessler, Kelvin Yiu. XML Signature Syntax and Processing Version 1.1. W3C Recommendation, 11 April 2013.",
+      "doi": null,
+      "catalogId": null,
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/",
+      "linkLabel": "Official publication",
+      "noDoiReason": "The selected official publication entry displays no DOI; its published identifier and URL are retained.",
+      "note": "The versioned XML signature syntax and processing specification.",
+      "title": "XML Signature Syntax and Processing Version 1.1",
+      "authors": [
+        "Mark Bartel",
+        "John Boyer",
+        "Barb Fox",
+        "Brian LaMacchia",
+        "Ed Simon"
+      ],
+      "year": 2013,
+      "identifier": "REC-xmldsig-core1-20130411",
+      "editors": [
+        "Donald Eastlake",
+        "Joseph Reagle",
+        "David Solo",
+        "Frederick Hirsch",
+        "Magnus Nyström",
+        "Thomas Roessler",
+        "Kelvin Yiu"
+      ],
+      "date": "2013-04-11",
+      "version": "1.1",
+      "catalogSearchNote": "No matching title returned by both bounded catalog searches; catalog identity remains unresolved."
+    }
+  ]
+}

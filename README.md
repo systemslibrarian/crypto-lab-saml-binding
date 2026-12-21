@@ -258,3 +258,14 @@ Pages/OIDC authority, and both artifact packaging and deployment require the `ma
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **XML Signature specification.** Mark Bartel, John Boyer, Barb Fox, Brian LaMacchia, Ed Simon. Editors: Donald Eastlake, Joseph Reagle, David Solo, Frederick Hirsch, Magnus Nyström, Thomas Roessler, Kelvin Yiu. XML Signature Syntax and Processing Version 1.1. W3C Recommendation, 11 April 2013. [Official publication](https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/). The versioned XML signature syntax and processing specification.
+- **Hash components.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-1 and SHA-256 function specification for the hash components.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -1,0 +1,21 @@
+[
+  {
+    "label": "XML Signature specification",
+    "citation": "Mark Bartel, John Boyer, Barb Fox, Brian LaMacchia, Ed Simon. Editors: Donald Eastlake, Joseph Reagle, David Solo, Frederick Hirsch, Magnus Nyström, Thomas Roessler, Kelvin Yiu. XML Signature Syntax and Processing Version 1.1. W3C Recommendation, 11 April 2013.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/",
+    "linkLabel": "Official publication",
+    "noDoiReason": "The selected official publication entry displays no DOI; its published identifier and URL are retained.",
+    "note": "The versioned XML signature syntax and processing specification."
+  },
+  {
+    "label": "Hash components",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining SHA-1 and SHA-256 function specification for the hash components."
+  }
+]
