@@ -7,6 +7,7 @@
  * inputs that did not produce it.
  */
 import './style.css';
+import { CHALLENGE_CALLOUT, mountSamlBindingChallenge } from './student-challenge.js';
 import type { ControlRow, Parties, ScenarioReport } from './saml/lesson.js';
 import type { ConsumeOutcome } from './saml/consumers.js';
 import {
@@ -53,7 +54,7 @@ const subsetRows = declaredSubset()
   .join('');
 
 document.getElementById('app')!.innerHTML = `
-<header class="hero">
+<header class="hero cl-hero">
   <div class="wrap">
     <span class="tag">Crypto Lab</span>
     <h1>SAML Binding</h1>
@@ -66,6 +67,7 @@ document.getElementById('app')!.innerHTML = `
     </p>
   </div>
 </header>
+${CHALLENGE_CALLOUT}
 
 <main id="main" class="wrap">
   <div class="card">
@@ -249,6 +251,8 @@ document.getElementById('app')!.innerHTML = `
     </ul>
   </div>
 </main>
+
+<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
 <footer>
   <div class="wrap">
@@ -522,3 +526,17 @@ $('btnControls').addEventListener('click', () => {
     retireScenario,
   );
 });
+
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountSamlBindingChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}

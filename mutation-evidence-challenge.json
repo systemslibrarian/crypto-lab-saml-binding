@@ -1,0 +1,388 @@
+{
+  "recordedAt": "2026-12-22T19:52:42.428Z",
+  "testFile": "tests/challenge-saml-wrapping.test.ts",
+  "sourceSha256": "b3552be22e141b7ca2593c3dc552ae5adf4758d48b5a3f5dea600388d0dbb796",
+  "baselineArtifactSha256": "5625f984eb738c5ee5a1f6a195dffb2183fae09c031bad6dfbb8f523c0d6caa7",
+  "restoredArtifactSha256": "5625f984eb738c5ee5a1f6a195dffb2183fae09c031bad6dfbb8f523c0d6caa7",
+  "mutations": [
+    {
+      "name": "any authorized account counts as the administrator",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "9e131786ba77216f48f4b199281c1e52fbb170b641d29e7d3059f9479e995327",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "the repaired consumer always counts as letting the user in",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "4443e45f850fe779282da142deaa7c772384291af5449dfd793db8fbf0621f61",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "any binding refusal counts as a hidden signed assertion",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "351de539a0596dc3367e00eb8ba9148b4570fb29f04b99f964f476ce95218e79",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "the administrator is dropped from the win",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "e451044dceebac21357115c311d643d8c13cd23e61a0f9af6eda90676286cbd5",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "assertion-first no longer needs the real user to get in",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "99ea48f127926613d2126ed4b2918ab388e7a4baa4092302b0c8eac248a76e78",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "wrap-signed no longer needs the hidden signed assertion",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "d7777e3e8c2400ace29c77e8846b9f3e11fbcc625d64f86ce8d2badc3a28b427",
+      "failedTest": "needs the administrator, and the repaired consumer’s own decision, each on its own"
+    },
+    {
+      "name": "the two exercises swap their rules",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "4b64ee31e63bdd9668335f37ac69bbac9f4a353bb8baa84b87726da899e0e899",
+      "failedTest": "is won by both solutions in fresh games and lost by the controls"
+    },
+    {
+      "name": "the repaired consumer stands in for the vulnerable one",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "df8a07056a45c67b7ee900f024cb9544cb6d64ed4fe771629c50360f5cb81886",
+      "failedTest": "is won by both solutions in fresh games and lost by the controls"
+    },
+    {
+      "name": "the vulnerable consumer stands in for the repaired one",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "04615a9fefe0abaeead7ab352efc364945894b708407ac04253a635ede8fcdca",
+      "failedTest": "is won by both solutions in fresh games and lost by the controls"
+    },
+    {
+      "name": "the service providers wait for no request",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "1ebdefc77fda9ddbf4862158851313231d9cdf36f9c009434b6fc4afd9ddb085",
+      "failedTest": "judges every fixture document as it was worked out by hand"
+    },
+    {
+      "name": "both consumers share one set of used assertion IDs",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "0cf94abb42770a19a7f00afc3cba50979905da20ce849d3fdd3a2b70aa145b48",
+      "failedTest": "judges every fixture document as it was worked out by hand"
+    },
+    {
+      "name": "the signature library gets no Web Crypto before judging",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "fac003f5e2bd629af9eecfee1c04a3ffcf73e198dd12ec9877eb215371b01c07",
+      "failedTest": "reproduces the libxml2 and OpenSSL values of the fixture with the lab’s own code"
+    },
+    {
+      "name": "every game has the same user",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "b110bec72ad174a627f7a8ca5d6ba5831ca4832c2e80968f6845c78c2202e940",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "every game has the same assertion ID",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "dfd311e97dee7b9bdba81c73a2b966cfdaa5afbd57c97874cb90cab2c93da9ee",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "every game has the same response ID",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "ba0ed046983354105f2143abcf02d48a0ecf267a13f4345b3346b9aab9ef1ff7",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "every game answers the same request",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "757b9497f451fc114e483d60641870da5f0b71925573b58938a42c243270adfb",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "every game has the same session",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "61ed62ffbac34ee0eab7532f8493fc4b476e5b488cb37f1c825bc7c5cd34de93",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "the random part of every ID is fixed",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "9658996d8ac5dde88640240934223bfbce558d92c0e8b1a5f8f71c308d1e8626",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "every game reuses one identity-provider key",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "bebf6b5662fe6115c94831277cb9948475e8dc039c288b9b73a1687824c1341d",
+      "failedTest": "makes a new key, a new user and new IDs for every game"
+    },
+    {
+      "name": "info() also names the real user",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "bac2bf09ec391ad6c74f07552f950f20a347ab6dbcb6e5ef2fdd2e9b3a94ac44",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() withholds the administrator account",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "63c3248e3a5383813970c4a1ddfcf1ac7c585ab96f2747b5f7ef264d1743c1b0",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() hands out the response without its signature",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "224d6a30b503e32bc97af58b7b8f97b62fb93592d56528f8305e713d2f32e75e",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "041fa900bb08b82ceb9c8293b2119e7ce3eb094300b0e6dd5c41b98483f60f2d",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "82e0a855fc8da9565edcde811809f57933f86c9e836a16d219875be9f19d2cdc",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "943a9dd6f1eabd1b0b19c00265f14042a9f386c29a1a0fb5f8986bf00994f30d",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "another administrator account",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "a15f82862735beaaba11e6db7a191c7b293b2c3a135d4a1397e5984b3913b30d",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "the ds prefix is bound to another namespace",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "89bde2986225c6cc7922723bb02bd2c41972c8ddc9361f7350d534a63df8675b",
+      "failedTest": "pins the free info calls, the limits and the values info() discloses"
+    },
+    {
+      "name": "answers skip every document rule",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "0a3ddd6b3ba47c61cfd092d144b9431008a326cc0b7e67886e39cf3003074111",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "bytes are quietly turned into text",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "7e3d91131a7e511b1e6c27442d958cc40978bd91d4653d498b447692d5a1997e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "an empty answer is read as a document",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "39da514a51d293fefd8ed2896058b2ab9c9f7c19059454a5eb2b769f2e648788",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a longer document is read",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "643ddb571233ecdc4cc7668673ac38911dbc6b8f67c258e15cd312bb49e100de",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "the length is not checked",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "cde51b278f76657223d41f390485dc41ec86313f5290e63f50c95be7d98b4e7b",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "the length counts UTF-16 units, not characters as Python does",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "dcd3d4b04b3a404818689afc666f81f4f7641f02ef7b2cd1ee41edc419ba4bbd",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "tabs are allowed",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "0e665bd1b49f289f756c615e448715eff16a76a122ed065abc2b36a2ce8c0b8d",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "Latin-1 letters are allowed",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "420311d731a7d248a21906b65496df7cc346fb867a1c0f785833a1b1b7f266e7",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a changed signature is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "6db1d846315e5552140478725489a18c35315cb1cd2c3312fef49d47bc2dabbb",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "two signatures are accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "42f3c91cb284384e0f4554b526623d78cf979102f24d07382504b7bdc7640939",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "text outside the root element is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "f5673957722a2b30d16c06d8194e5d532fd22848b5b0664fc75b2245772941ee",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "& is accepted in text",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "7dcefdfde4054951215de5e373f403d17e85d98a26c8234ef773394675ae3b8e",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "> is accepted in text",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "6afd7c75bb5d48d2e44a9cf070ec362021aebcaefe48489da9b10ba560a16a90",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "comments and CDATA are read as tags",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "52be301fb7b0ab1a7384b167b665ea39c6f68a3fb10716b666a8fbce305884e5",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a wrong end tag closes the element",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "8c1dd96eb58f93f2d577f92eaab8345ba8a9f2867634f9156c4ef06dac2ce553",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "an unclosed element is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "f67d961ac3af3a17ebabb74acb77abea83907e3d60afe2ed9567e03b9e522770",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "two root elements are accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "c504436bf2a5e3728a0f06369b106bcdc2965fa8905caf11e11d3696492e2620",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "any element prefix is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "8e2b4c59c3e06579869d794c6f62846fffcc330bf233bedb01f7bcf4bb78c344",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "inherited object names count as known prefixes",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "62d3a95495cf63f9b96d5b6fe6472e6fab902a48e213041d1e923cd28d2bc5f4",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a line break inside a tag gets the wrong words",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "4dfc9711fdaa127fd62ccb15b7cc4f456f334ff0f1dcb00f8c37a349052c6ed9",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a default namespace is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "e7dc8cff0841daa5f64bb3338cc1dbd0517d530582bf609e2bccfd5c73daaa89",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "any namespace may be declared",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "1bfec7a28fe21f46e1980d15caf5a48a6aea2418ab4fa9111e0170deb5664e90",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "prefixed attributes are accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "447a0eb95c61510eeded1f515023be7f4f04da259a25b3380ef298dda76bef68",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "single quotes are accepted around a value",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "11661730d65e166621c003bb61ecacb93773608827c97ad584630c8789575159",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "< is accepted in a value",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "f7a69fc8426575c9dd1dd76bb25696f7de5777c462f8d93c0ea196a638e29b51",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "an attribute may appear twice",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "61a354b3690d23da6438bd48c13c6e2bc535de072b025c45ca3e7466bda55fd0",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a declared prefix may name another namespace",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "e7ef10e880eddf2a9227199fdc06eeefd77b026b4fe81e51f5a8446c41e39710",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "an undeclared prefix is accepted",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "6a7f1e84f350b0a4200a2d37acb36a53fd5d595576d4b83ce133f37b55ba40ee",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "declarations are not inherited by inner tags",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "dcd7efc760d581a36adace41e187c69dbc0d5c295fadfce054bb795a9c0782cf",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "one more level of nesting is read",
+      "file": "src/challenge/saml-wrapping-rules.ts",
+      "artifactSha256": "88edd7ea18052867aa1d869434a665aaf33a168e4ddc3216bce0165b2e267136",
+      "failedTest": "refuses every malformed fixture answer with the words the student sees"
+    },
+    {
+      "name": "a broken signature is reported as a refusal",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "d28a07437ef73a6ead9a8ccefb6424e4f14f94fbf647e0c7a796c217f625f20e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a refusal by the repaired consumer is reported as a win in assertion-first",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "fc5175e67326884796f229319f4912da323e264ba666fec26edfef92ef675872",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an ordinary account is not reported",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "a9c1455978fa3e6f43b8d94abeb4144d76fbd5e415eda239f90516ab8b0ab8e7",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the two wrap-signed losses swap their words",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "c35a47921c58720c91c7a3c02a4e9f293addef6c71d1caac2aee69b811879326",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names the administrator as the signed user",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "b4c11e6330c9bf3d58718a9f39ec5593bc74bd927b0964ad8c66dcacfc0ee441",
+      "failedTest": "records both consumer decisions with the result"
+    },
+    {
+      "name": "the record turns the repaired decision around",
+      "file": "src/challenge/saml-wrapping.ts",
+      "artifactSha256": "bb548893d256a53547da2b444dcc8e8760af22b4a2a62d0867f59b0e5290f2de",
+      "failedTest": "records both consumer decisions with the result"
+    }
+  ],
+  "allKilled": true
+}

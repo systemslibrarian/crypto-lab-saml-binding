@@ -121,3 +121,19 @@ test('reports a failure state in the status region rather than silently', async 
     await expect(page.locator(id)).toBeEnabled();
   }
 });
+
+test('the Challenge scans clean with a finished batch and with a run that stopped on an error', async ({ page }) => {
+  test.setTimeout(240_000);
+  await boot(page);
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, 'Challenge result');
+  await expectNoHorizontalOverflow(page, 'Challenge result');
+  await page.locator('#student-code').fill('def forge(oracle) -> str:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, 'Challenge error');
+});

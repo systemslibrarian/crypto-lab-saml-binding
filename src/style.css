@@ -180,6 +180,69 @@ a { color: var(--accent); }
   a { color: LinkText; }
 }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The hero is full width; the callout lines up with the page's text column below it.
+   `.cl-hero +` outweighs the shared stylesheet's own margin for the callout. */
+.cl-hero + .challenge-callout {
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: calc(1100px - 2rem);
+  margin: 1rem auto 0;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #06121a;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel2);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--text2);
+  --student-text: var(--text);
+  --student-text-dim: var(--text2);
+  --student-text-muted: var(--text2);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--panel2);
+  --student-ok: var(--good);
+  --student-ok-bg: color-mix(in srgb, var(--good) 14%, var(--panel));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 14%, var(--panel));
+  --student-alarm: var(--bad);
+  --student-alarm-bg: color-mix(in srgb, var(--bad) 14%, var(--panel));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: calc(1100px - 2rem);
+  margin: 0 auto 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  scroll-margin-top: 1rem;
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* This lab stops all motion under reduced motion. The shared panel keeps a .001ms
+   transition there, which this lab's own check counts as motion. */
+@media (prefers-reduced-motion: reduce) {
+  #challenge, #challenge *, #challenge *::before, #challenge *::after { animation: none !important; transition: none !important; }
+}
+/* Forced colors: the panel's own button colours outweigh this lab's forced-colors `button` rule,
+   so the system pair is set again for the panel. */
+@media (forced-colors: active) {
+  #challenge button { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  #challenge button[disabled] { color: GrayText; }
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

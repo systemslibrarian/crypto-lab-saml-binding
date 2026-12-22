@@ -18,6 +18,10 @@ provider output; it is an adversarial input that isolates a consumer-side bindin
 Nothing here contacts a real identity provider, processes a real identity, or is a
 production SAML stack.
 
+Below the comparison, a **Challenge** asks the student to write the wrapping attack in
+Python, inside the page, against the same two consumers, and to measure how often it works
+over fresh games. A take-home Python kit plays the same games offline.
+
 ## Live Demo
 
 **[systemslibrarian.github.io/crypto-lab-saml-binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/)**
@@ -189,6 +193,47 @@ Exact versions and the sections read are in
   exchange, and it contains no XML Signature detail, so no technical decision below
   rests on it.
 
+## Challenge: write the wrapping attack yourself
+
+The Challenge panel below the comparison runs the student's own Python program
+(`def forge(oracle) -> str:`) in the page, against the lab's real `vulnerableConsume` and
+`repairedConsume`, and counts wins over fresh games.
+
+- **What the program receives.** `oracle.info()`, free and at most 8 times per game, returns
+  `"response"`, a SAML response that the synthetic identity provider has just signed for an
+  ordinary user, and `"admin_account"`, `admin@lab.invalid`. Every game makes a new RSA-2048
+  key, a new user (`user-<8 hex>@lab.invalid`), new response, assertion, request and session
+  IDs, and fresh service-provider state for each consumer. The clock stays the lab's frozen
+  instant.
+- **What it returns.** The whole changed response as one text string. The response must stay
+  in the small XML form that the identity provider writes (ASCII, at most 12,000 characters,
+  only the `samlp:`, `saml:` and `ds:` prefixes with their fixed namespaces, no comments or
+  declarations, at most 32 levels), and its one `ds:Signature` element must appear exactly
+  once and unchanged: the attacker holds no key. A broken rule is an error that names the
+  first problem; it is never a loss or a win.
+- **How a game is won.** The vulnerable consumer must authorize an account with the
+  administrator role. In **assertion-first** the repaired consumer must still authorize the
+  real user; in **wrap-signed** it must refuse with `verified-node-wrong-position`, because
+  the signed assertion is no longer a direct child of `samlp:Response`. These are the two
+  malicious rows of the comparison table above.
+- **Predicted results.** Both worked solutions win 10 of 10 games: the signed assertion is
+  never changed, so the signature always verifies, and the vulnerable consumer always reads
+  the copy that comes first. The starters return the response unchanged and win 0 (the real
+  user gets in as a reader). The controls win 0: an unsigned copy placed after the signed
+  assertion is never read, and a signed assertion left where it was is still used by the
+  repaired consumer. A program without the idea would need an RSA-2048 forgery or a SHA-256
+  second preimage.
+- **The kit.** `python/` holds starters, worked solutions, `run_game.py`, and `oracle.py`, an
+  independent standard-library version of the identity provider, the two consumers and the
+  rules, with its own XML reader and exclusive canonicalization (RFC 3741, section 3.1). Its
+  tests reproduce `python/fixtures/saml-wrapping.json`, which was made with libxml2's
+  exclusive canonicalization, `hashlib` and the OpenSSL command line, checked again with the
+  JDK's own XML Signature implementation, and whose expected decisions were worked out by
+  hand. The page's tests reproduce the same fixture with the
+  lab's own code. On about 8,000 generated answers and about 250 hand-made ones around two
+  signed responses, one signed by the page and one by the kit, the kit and the page gave the
+  same decision, the same words and the same error for every one.
+
 ## How to Run Locally
 
 ```bash
@@ -202,10 +247,11 @@ npm run dev
 
 ```bash
 npm run typecheck      # tsc --noEmit over src, tests, e2e and the configs
-npm test               # vitest run (88 tests, 7 files)
+npm test               # the Python kit (11 tests), then vitest run (102 tests, 8 files)
 npm run test:mutation  # clean baseline, 26 named mutations, byte-for-byte restore
+npm run test:challenge-mutations  # 63 deliberate mistakes in the Challenge rules, each caught by its named test
 npm run build          # tsc --noEmit && vite build
-npm run test:a11y      # playwright: claims, WCAG A/AA, forced colors, 320/380/1280 reflow
+npm run test:a11y      # playwright: claims, WCAG A/AA, forced colors, 320/380/1280 reflow, the Challenge
 ```
 
 What the suites assert, beyond "it runs":
