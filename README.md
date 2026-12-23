@@ -301,10 +301,6 @@ Node 22/24/26, then the browser claim and accessibility gates, then CodeQL. Ever
 is pinned to an immutable commit SHA. Only the no-checkout deploy job receives
 Pages/OIDC authority, and both artifact packaging and deployment require the `main` ref.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -332,3 +328,9 @@ The page and these two lists share `src/reading.json` and `src/related.json`. Ru
 - [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

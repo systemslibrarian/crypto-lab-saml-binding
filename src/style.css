@@ -10,6 +10,8 @@
   --warn: #ffb84d;
   --bad: #ff7a90;
   --good: #7ee0a8;
+  /* Control and cell boundaries: 4.6:1 on the page, 4.2:1 on a panel, 3.6:1 on a hovered strip cell. */
+  --control-border: #6b7d96;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -29,39 +31,123 @@ body {
   background: var(--accent);
   color: #06121a;
   padding: 0.6rem 1rem;
-  z-index: 10;
+  /* Above the sticky top bar (z-index 1000), so the focused link is seen. */
+  z-index: 1001;
 }
 .skip:focus { left: 0; }
 
-.wrap {
+/* One content column: the hero, the exhibits, the Challenge, Further reading, Related demos and
+   the footer all share its edges. */
+.page-column {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 4rem;
+  padding: 0 1rem;
+}
+/* A jump from the exhibit strip or the skip link lands just under the sticky top bar. */
+main { display: block; scroll-margin-top: 5rem; }
+main h2[id] { scroll-margin-top: 7.5rem; }      /* a heading inside a card: the card's top shows */
+main > h2[id] { scroll-margin-top: 5rem; }       /* a heading of its own, as Run the comparison */
+
+/* The hero (audits/_MASTER-TEMPLATE.md 3.1). */
+.cl-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+  margin: clamp(1rem, 3vw, 2rem) 0 1.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.cl-hero-main { flex: 1 1 22rem; min-width: min(100%, 20rem); }
+.cl-hero-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.8vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .01em;
+}
+.cl-hero-sub {
+  margin: .4rem 0 0;
+  color: var(--accent);
+  font-size: clamp(.9rem, 1.6vw, 1.05rem);
+  letter-spacing: .01em;
+}
+.cl-hero-desc { margin: .55rem 0 0; max-width: 64ch; color: var(--text2); font-size: 1rem; line-height: 1.5; }
+.cl-hero-why {
+  flex: 0 1 min(40%, 26rem);
+  min-width: min(100%, 15rem);
+  padding: .85rem 1.05rem;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+}
+.cl-hero-why-label { display: block; color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
+.cl-hero-why-text { margin: .35rem 0 0; font-size: .95rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .cl-hero { flex-direction: column; }
+  .cl-hero-main { flex-basis: auto; min-width: 0; }
+  .cl-hero-why { flex-basis: auto; width: 100%; }
 }
 
-header.hero {
-  border-bottom: 1px solid var(--line);
-  background: var(--panel2);
+/* The strip. --strip-line is the cell boundary: the lab's control-border colour, 3:1 or more
+   against the page background and against a cell, hovered or not. Each cell draws its own top
+   and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-header.hero .wrap { padding-bottom: 1.5rem; }
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; margin: 0; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text2); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 h1 { font-size: clamp(1.4rem, 4vw, 2.1rem); line-height: 1.25; margin: 0 0 0.5rem; }
 h2 { font-size: clamp(1.1rem, 3vw, 1.4rem); margin: 2rem 0 0.6rem; }
 h3 { font-size: 1.02rem; margin: 1.3rem 0 0.4rem; }
 p { margin: 0.6rem 0; }
 .lede { color: var(--text2); max-width: 70ch; }
-
-.tag {
-  display: inline-block;
-  font: 600 0.74rem/1.5 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-  margin-bottom: 0.7rem;
-}
 
 .card {
   background: var(--panel);
@@ -155,8 +241,6 @@ li { margin: 0.25rem 0; }
 .layer h4 { margin: 0 0 0.2rem; font-size: 0.95rem; }
 .layer p { margin: 0.15rem 0; color: var(--text2); font-size: 0.9rem; }
 
-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; }
-footer .wrap { padding-top: 1.2rem; color: var(--text2); font-size: 0.88rem; }
 a { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,7 +253,7 @@ a { color: var(--accent); }
    and a user of a high-contrast theme would read as unreadable. Colour and
    background are always changed together. */
 @media (forced-colors: active) {
-  body, header.hero, .card, pre.doc, table, th, td {
+  body, .cl-hero-why, .card, pre.doc, table, th, td, .exhibit-strip-item, #further-reading {
     background: Canvas;
     color: CanvasText;
   }
@@ -178,18 +262,14 @@ a { color: var(--accent); }
   .ok, .no, .warnc, .lede, .status, caption, th { color: CanvasText; }
   .layer { border-left: 3px solid CanvasText; }
   a { color: LinkText; }
+  /* Forced colors drop box shadows, which draw the strip's cell lines. */
+  .exhibit-strip-item { border: 1px solid CanvasText; }
+  .exhibit-strip-item[aria-current="true"] { border-bottom: 3px solid Highlight; }
 }
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
-/* The hero is full width; the callout lines up with the page's text column below it.
-   `.cl-hero +` outweighs the shared stylesheet's own margin for the callout. */
-.cl-hero + .challenge-callout {
-  box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: calc(1100px - 2rem);
-  margin: 1rem auto 0;
-  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
-}
+/* The shared stylesheet draws the callout's border and spacing; this lab adds its own tint. */
+.challenge-callout { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
 .challenge-callout a { font-weight: 700; }
 #challenge {
   /* The shared panel reads these names. They point at this lab's own colours. */
@@ -218,15 +298,12 @@ a { color: var(--accent); }
   --student-alarm-ink: var(--text);
   --student-mono: var(--mono);
   --student-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: calc(1100px - 2rem);
-  margin: 0 auto 1.5rem;
+  margin: 1.5rem 0 0;
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 5rem;
 }
 #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
@@ -243,19 +320,37 @@ a { color: var(--accent); }
   #challenge button[disabled] { color: GrayText; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* The end of the page: Further reading, Related demos and the scripture footer, in the column above. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text2); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos li { margin: 0; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text2); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

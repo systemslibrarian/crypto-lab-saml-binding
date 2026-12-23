@@ -54,22 +54,39 @@ const subsetRows = declaredSubset()
   .join('');
 
 document.getElementById('app')!.innerHTML = `
-<header class="hero cl-hero">
-  <div class="wrap">
-    <span class="tag">Crypto Lab</span>
-    <h1>SAML Binding</h1>
-    <p class="lede">
-      A real XML signature can verify perfectly over a document, and the application
-      reading that document can still authorize the wrong person. This lab builds a
-      synthetic SAML 2.0 Web Browser SSO response, signs it with a key generated in
-      this tab, and runs it through two service providers that differ at one load-bearing
-      interface boundary.
+<div class="cl-hero">
+  <div class="cl-hero-main">
+    <h1 class="cl-hero-title">SAML Binding</h1>
+    <p class="cl-hero-sub">SAML 2.0 Web Browser SSO · XML Signature 1.1</p>
+    <p class="cl-hero-desc">
+      This lab builds a synthetic SAML 2.0 Web Browser SSO response, signs it with a key
+      generated in this tab, and runs it through two service providers that differ at one
+      load-bearing interface boundary.
     </p>
   </div>
-</header>
+  <aside class="cl-hero-why" aria-label="Why it matters">
+    <span class="cl-hero-why-label">WHY IT MATTERS</span>
+    <p class="cl-hero-why-text">
+      A real XML signature can verify perfectly over a document, and the application
+      reading that document can still authorize the wrong person. Here that person is an
+      administrator account that no identity provider ever asserted.
+    </p>
+  </aside>
+</div>
 ${CHALLENGE_CALLOUT}
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#what"><span class="exhibit-strip-num" aria-hidden="true">01</span> What this is, and what it is not</a></li>
+    <li><a class="exhibit-strip-item" href="#layers"><span class="exhibit-strip-num" aria-hidden="true">02</span> Four questions a single boolean hides</a></li>
+    <li><a class="exhibit-strip-item" href="#parties"><span class="exhibit-strip-num" aria-hidden="true">03</span> The three parties</a></li>
+    <li><a class="exhibit-strip-item" href="#run"><span class="exhibit-strip-num" aria-hidden="true">04</span> Run the comparison</a></li>
+    <li><a class="exhibit-strip-item" href="#omissions"><span class="exhibit-strip-num" aria-hidden="true">05</span> What is deliberately not here</a></li>
+    <li><a class="exhibit-strip-item" href="#sources"><span class="exhibit-strip-num" aria-hidden="true">06</span> Sources</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+  </ol>
+</nav>
 
-<main id="main" class="wrap">
+<main id="main">
   <div class="card">
     <h2 id="what">What this is, and what it is not</h2>
     <p>
@@ -249,19 +266,14 @@ ${CHALLENGE_CALLOUT}
       countermeasures”, Workshop on Secure Web Services, 2005 — the origin of the attack class,
       cited for attribution. It was not obtained in full and no claim here rests on its text.</li>
     </ul>
-  </div>
-</main>
-
-<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-
-<footer>
-  <div class="wrap">
     <p>
       Part of the <a href="https://crypto-lab.systemslibrarian.dev/">Crypto Lab</a> suite.
       Source: <a href="https://github.com/systemslibrarian/crypto-lab-saml-binding">crypto-lab-saml-binding</a>.
     </p>
   </div>
-</footer>
+</main>
+
+<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 `;
 
 let parties: Parties | null = null;
@@ -540,3 +552,21 @@ if (challenge) {
   openOldLinks();
   window.addEventListener('hashchange', openOldLinks);
 }
+
+// The exhibit strip links to every part of the page and to the Challenge. The link of the part
+// being read is marked aria-current, which underlines it in the accent: a part is current once
+// its heading has scrolled up to just under the top bar. Above the first part, none is marked.
+const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')];
+const stripTargets = stripLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const markCurrent = (): void => {
+  let current = -1;
+  stripTargets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= 140) current = i;
+  });
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+markCurrent();
+window.addEventListener('scroll', markCurrent, { passive: true });
