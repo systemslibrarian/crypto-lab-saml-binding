@@ -309,9 +309,26 @@ Pages/OIDC authority, and both artifact packaging and deployment require the `ma
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **XML Signature specification.** Mark Bartel, John Boyer, Barb Fox, Brian LaMacchia, Ed Simon. Editors: Donald Eastlake, Joseph Reagle, David Solo, Frederick Hirsch, Magnus Nyström, Thomas Roessler, Kelvin Yiu. XML Signature Syntax and Processing Version 1.1. W3C Recommendation, 11 April 2013. [Official publication](https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/). The versioned XML signature syntax and processing specification.
+- **Origin of XML signature wrapping.** Michael McIntosh, Paula Austel. XML signature element wrapping attacks and countermeasures. Proceedings of the 2005 Workshop on Secure Web Services (SWS ’05), ACM, 2005, pp. 20–27. [doi:10.1145/1103022.1103026](https://doi.org/10.1145/1103022.1103026). The paper that introduced element wrapping: it shows how naive use of XML Signature lets an adversary modify a validly signed SOAP message without detection and so gain unauthorized access, and it proposes countermeasures. The wrapping scenario and the Challenge in this lab are attacks of this class, carried over to SAML.
+- **XML Signature wrapping attacks on SAML.** Juraj Somorovsky, Andreas Mayer, Jörg Schwenk, Marco Kampmann, Meiko Jensen. On Breaking SAML: Be Whoever You Want to Be. 21st USENIX Security Symposium (USENIX Security ’12), USENIX Association, 2012, pp. 397–412. [USENIX Security 2012 paper (PDF)](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final91.pdf). Analyses 14 major SAML frameworks and finds critical XML Signature wrapping vulnerabilities in 11 of them, then explains the attacks through the information flow between two components of the relying party, an analysis that also yields practical countermeasures. In this lab those two components are the signature check and the code that then reads an assertion, which the vulnerable and the repaired consumer connect differently, in the wrapping scenario and in the Challenge.
+- **Signature verification flaws in Office documents.** Simon Rohlmann, Vladislav Mladenov, Christian Mainka, Daniel Hirschberger, Jörg Schwenk. Every Signature is Broken: On the Insecurity of Microsoft Office’s OOXML Signatures. 32nd USENIX Security Symposium (USENIX Security 2023), USENIX Association, 2023, pp. 7411–7428. [USENIX Security 2023 paper page](https://www.usenix.org/conference/usenixsecurity23/presentation/rohlmann). Finds major discrepancies between the structure of Office Open XML documents and the way their signatures are verified, which give five attack classes that change the content of a signed document while its signature is still displayed as valid, and a universal forgery that reuses a signature taken from another source, such as a SAML token. The same gap this lab teaches, between what a signature covers and what the application acts on, in signed office documents.
 - **Hash components.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-1 and SHA-256 function specification for the hash components.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/)
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
+- [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
+
+<!-- END GENERATED RELATED DEMOS -->

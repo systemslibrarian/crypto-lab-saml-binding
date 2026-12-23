@@ -17,6 +17,24 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "catalogId": null,
+      "doi": "10.1145/1103022.1103026",
+      "title": "XML signature element wrapping attacks and countermeasures",
+      "authors": [
+        "Michael McIntosh",
+        "Paula Austel"
+      ],
+      "year": "2005",
+      "venue": "Proceedings of the 2005 Workshop on Secure Web Services (SWS ’05)",
+      "publisher": "ACM",
+      "pages": "20–27",
+      "openAlexId": "https://openalex.org/W2013578787",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1103022.1103026",
+      "citation": "Michael McIntosh, Paula Austel. XML signature element wrapping attacks and countermeasures. Proceedings of the 2005 Workshop on Secure Web Services (SWS ’05), ACM, 2005, pp. 20–27.",
+      "checkedUtc": "2026-12-23",
+      "note": "Not in the Master Catalog; title, year, authors and pages from OpenAlex, venue as this lab's design record names it. The note on the page rests on the OpenAlex abstract."
     }
   ],
   "otherReferences": [
@@ -52,6 +70,56 @@
       "date": "2013-04-11",
       "version": "1.1",
       "catalogSearchNote": "No matching title returned by both bounded catalog searches; catalog identity remains unresolved."
+    },
+    {
+      "label": "XML Signature wrapping attacks on SAML",
+      "citation": "Juraj Somorovsky, Andreas Mayer, Jörg Schwenk, Marco Kampmann, Meiko Jensen. On Breaking SAML: Be Whoever You Want to Be. 21st USENIX Security Symposium (USENIX Security ’12), USENIX Association, 2012, pp. 397–412.",
+      "doi": null,
+      "catalogId": "CL21519",
+      "checkedUtc": "2026-12-23",
+      "officialSource": "https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final91.pdf",
+      "linkLabel": "USENIX Security 2012 paper (PDF)",
+      "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs, and OpenAlex (W174528657) lists none for this paper; the link is the publisher’s copy, the file this lab’s design record was read from.",
+      "note": "Analyses 14 major SAML frameworks and finds critical XML Signature wrapping vulnerabilities in 11 of them, then explains the attacks through the information flow between two components of the relying party, an analysis that also yields practical countermeasures. In this lab those two components are the signature check and the code that then reads an assertion, which the vulnerable and the repaired consumer connect differently, in the wrapping scenario and in the Challenge.",
+      "title": "On Breaking SAML: Be Whoever You Want to Be",
+      "authors": [
+        "Juraj Somorovsky",
+        "Andreas Mayer",
+        "Jörg Schwenk",
+        "Marco Kampmann",
+        "Meiko Jensen"
+      ],
+      "year": 2012,
+      "venue": "21st USENIX Security Symposium (USENIX Security ’12)",
+      "publisher": "USENIX Association",
+      "pages": "397–412",
+      "openAlexId": "https://openalex.org/W174528657",
+      "metadataSource": "https://api.openalex.org/works/W174528657"
+    },
+    {
+      "label": "Signature verification flaws in Office documents",
+      "citation": "Simon Rohlmann, Vladislav Mladenov, Christian Mainka, Daniel Hirschberger, Jörg Schwenk. Every Signature is Broken: On the Insecurity of Microsoft Office’s OOXML Signatures. 32nd USENIX Security Symposium (USENIX Security 2023), USENIX Association, 2023, pp. 7411–7428.",
+      "doi": null,
+      "catalogId": "CL12245",
+      "checkedUtc": "2026-12-23",
+      "officialSource": "https://www.usenix.org/conference/usenixsecurity23/presentation/rohlmann",
+      "linkLabel": "USENIX Security 2023 paper page",
+      "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W7242685372) lists no DOI and gives this page as the paper’s landing page.",
+      "note": "Finds major discrepancies between the structure of Office Open XML documents and the way their signatures are verified, which give five attack classes that change the content of a signed document while its signature is still displayed as valid, and a universal forgery that reuses a signature taken from another source, such as a SAML token. The same gap this lab teaches, between what a signature covers and what the application acts on, in signed office documents.",
+      "title": "Every Signature is Broken: On the Insecurity of Microsoft Office’s OOXML Signatures",
+      "authors": [
+        "Simon Rohlmann",
+        "Vladislav Mladenov",
+        "Christian Mainka",
+        "Daniel Hirschberger",
+        "Jörg Schwenk"
+      ],
+      "year": 2023,
+      "venue": "32nd USENIX Security Symposium (USENIX Security 2023)",
+      "publisher": "USENIX Association",
+      "pages": "7411–7428",
+      "openAlexId": "https://openalex.org/W7242685372",
+      "metadataSource": "https://api.openalex.org/works/W7242685372"
     }
   ]
 }

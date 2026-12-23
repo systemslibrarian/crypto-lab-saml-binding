@@ -20,14 +20,31 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>XML Signature specification.</strong> Mark Bartel, John Boyer, Barb Fox, Brian LaMacchia, Ed Simon. Editors: Donald Eastlake, Joseph Reagle, David Solo, Frederick Hirsch, Magnus Nyström, Thomas Roessler, Kelvin Yiu. XML Signature Syntax and Processing Version 1.1. W3C Recommendation, 11 April 2013. <a href="https://www.w3.org/TR/2013/REC-xmldsig-core1-20130411/" target="_blank" rel="noopener noreferrer">Official publication</a>. The versioned XML signature syntax and processing specification.</li>
+      <li><strong>Origin of XML signature wrapping.</strong> Michael McIntosh, Paula Austel. XML signature element wrapping attacks and countermeasures. Proceedings of the 2005 Workshop on Secure Web Services (SWS ’05), ACM, 2005, pp. 20–27. <a href="https://doi.org/10.1145/1103022.1103026" target="_blank" rel="noopener noreferrer">doi:10.1145/1103022.1103026</a>. The paper that introduced element wrapping: it shows how naive use of XML Signature lets an adversary modify a validly signed SOAP message without detection and so gain unauthorized access, and it proposes countermeasures. The wrapping scenario and the Challenge in this lab are attacks of this class, carried over to SAML.</li>
+      <li><strong>XML Signature wrapping attacks on SAML.</strong> Juraj Somorovsky, Andreas Mayer, Jörg Schwenk, Marco Kampmann, Meiko Jensen. On Breaking SAML: Be Whoever You Want to Be. 21st USENIX Security Symposium (USENIX Security ’12), USENIX Association, 2012, pp. 397–412. <a href="https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final91.pdf" target="_blank" rel="noopener noreferrer">USENIX Security 2012 paper (PDF)</a>. Analyses 14 major SAML frameworks and finds critical XML Signature wrapping vulnerabilities in 11 of them, then explains the attacks through the information flow between two components of the relying party, an analysis that also yields practical countermeasures. In this lab those two components are the signature check and the code that then reads an assertion, which the vulnerable and the repaired consumer connect differently, in the wrapping scenario and in the Challenge.</li>
+      <li><strong>Signature verification flaws in Office documents.</strong> Simon Rohlmann, Vladislav Mladenov, Christian Mainka, Daniel Hirschberger, Jörg Schwenk. Every Signature is Broken: On the Insecurity of Microsoft Office’s OOXML Signatures. 32nd USENIX Security Symposium (USENIX Security 2023), USENIX Association, 2023, pp. 7411–7428. <a href="https://www.usenix.org/conference/usenixsecurity23/presentation/rohlmann" target="_blank" rel="noopener noreferrer">USENIX Security 2023 paper page</a>. Finds major discrepancies between the structure of Office Open XML documents and the way their signatures are verified, which give five attack classes that change the content of a signed document while its signature is still displayed as valid, and a universal forgery that reuses a signature taken from another source, such as a SAML token. The same gap this lab teaches, between what a signature covers and what the application acts on, in signed office documents.</li>
       <li><strong>Hash components.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-1 and SHA-256 function specification for the hash components.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/">JWT Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-signed-bytes/">Signed Bytes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-webauthn/">WebAuthn</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kerberos/">Kerberos v5</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>
