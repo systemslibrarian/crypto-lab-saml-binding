@@ -247,7 +247,7 @@ npm run dev
 
 ```bash
 npm run typecheck      # tsc --noEmit over src, tests, e2e and the configs
-npm test               # the Python kit (11 tests), then vitest run (102 tests, 8 files)
+npm test               # the Python kit (18 tests), then vitest run (102 tests, 8 files)
 npm run test:mutation  # clean baseline, 26 named mutations, byte-for-byte restore
 npm run test:challenge-mutations  # 63 deliberate mistakes in the Challenge rules, each caught by its named test
 npm run build          # tsc --noEmit && vite build
